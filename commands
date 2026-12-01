@@ -1,0 +1,280 @@
+(base) brainmentors@Brains-Mac-mini ~ % mongosh "mongodb+srv://yash:VMklTDKfEB5kPN47@cluster0.lltppm2.mongodb.net/"
+Current Mongosh Log ID:	6b0e9cf96793f6063039dce4
+Connecting to:		mongodb+srv://<credentials>@cluster0.lltppm2.mongodb.net/?appName=mongosh+2.3.7
+Using MongoDB:		8.0.39-patch-a3d00565977
+Using Mongosh:		2.3.7
+mongosh 2.14.3 is available for download: https://www.mongodb.com/try/download/shell
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+Atlas atlas-gui5p4-shard-0 [primary] test> use schoolDB;
+switched to db schoolDB
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db;
+schoolDB
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.createCollection('students');
+{ ok: 1 }
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> show collections;
+students
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.insertOne({name : "Yash" , className : "5th" , age : 12 , city : "Ghaziabad" , gender : "Male"});
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b0e9f136793f6063039dce5')
+}
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find();
+[
+  {
+    _id: ObjectId('6b0e9f136793f6063039dce5'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male'
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.insertMany([{name : "Hariom" , className : "10th" , age : 16 , city : "Muzaffarnagar" , gender : "Male"} , {name : "Krish" , className :"11tgth"}]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b0ea0fa6793f6063039dce6'),
+    '1': ObjectId('6b0ea0fa6793f6063039dce7')
+  }
+}
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.updateOne({name : "Krish"} , {$set : {className : "11th" , age : 17 , city : "Patna" , gender : "Male"}});
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find();
+[
+  {
+    _id: ObjectId('6b0e9f136793f6063039dce5'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male'
+  },
+  {
+    _id: ObjectId('6b0ea0fa6793f6063039dce6'),
+    name: 'Hariom',
+    className: '10th',
+    age: 16,
+    city: 'Muzaffarnagar',
+    gender: 'Male'
+  },
+  {
+    _id: ObjectId('6b0ea0fa6793f6063039dce7'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male'
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.updateMany({} , {schoolName : "DPS Ghaziabad"});
+MongoInvalidArgumentError: Update document requires atomic operators
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.updateMany({} , {$set : {schoolName : "DPS Ghaziabad"}});
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 3,
+  modifiedCount: 3,
+  upsertedCount: 0
+}
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find();
+[
+  {
+    _id: ObjectId('6b0e9f136793f6063039dce5'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    schoolName: 'DPS Ghaziabad'
+  },
+  {
+    _id: ObjectId('6b0ea0fa6793f6063039dce6'),
+    name: 'Hariom',
+    className: '10th',
+    age: 16,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    schoolName: 'DPS Ghaziabad'
+  },
+  {
+    _id: ObjectId('6b0ea0fa6793f6063039dce7'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    schoolName: 'DPS Ghaziabad'
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.updateMany({} , {$set : {isDeleted : "false"}});
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 3,
+  modifiedCount: 3,
+  upsertedCount: 0
+}
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find();
+[
+  {
+    _id: ObjectId('6b0e9f136793f6063039dce5'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    schoolName: 'DPS Ghaziabad',
+    isDeleted: 'false'
+  },
+  {
+    _id: ObjectId('6b0ea0fa6793f6063039dce6'),
+    name: 'Hariom',
+    className: '10th',
+    age: 16,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    schoolName: 'DPS Ghaziabad',
+    isDeleted: 'false'
+  },
+  {
+    _id: ObjectId('6b0ea0fa6793f6063039dce7'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    schoolName: 'DPS Ghaziabad',
+    isDeleted: 'false'
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.deleteOne({name : "Yash"});
+{ acknowledged: true, deletedCount: 1 }
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find();
+[
+  {
+    _id: ObjectId('6b0ea0fa6793f6063039dce6'),
+    name: 'Hariom',
+    className: '10th',
+    age: 16,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    schoolName: 'DPS Ghaziabad',
+    isDeleted: 'false'
+  },
+  {
+    _id: ObjectId('6b0ea0fa6793f6063039dce7'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    schoolName: 'DPS Ghaziabad',
+    isDeleted: 'false'
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.delete();
+TypeError: db.students.delete is not a function
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.deleteMany({});
+{ acknowledged: true, deletedCount: 2 }
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.insertOne({name : "Yash" , className : "5th" , age : 12 , city : "Ghaziabad" , gender : "Male"});
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b0eaa7d6793f6063039dce8')
+}
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.insertMany([{name : "Hariom" , className : "10th" , age : 16 , city : "Muzaffarnagar" , gender : "Male"} , {name : "Krish" , className :"11tgth"}]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b0eaa8e6793f6063039dce9'),
+    '1': ObjectId('6b0eaa8e6793f6063039dcea')
+  }
+}
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.updateOne({name : "Krish"} , {$set : {className : "11th" , age : 17 , city : "Patna" , gender : "Male"}});
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.updateMany({} , {$set : {isDeleted : "false"}}) 
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 3,
+  modifiedCount: 3,
+  upsertedCount: 0
+}
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.updateMany({} , {$set : {schoolName : "DPS Ghaziabad"}});
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 3,
+  modifiedCount: 3,
+  upsertedCount: 0
+}
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({age : {$gt : 12}});
+[
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 16,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dcea'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({age : {$gte : 12}});
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 16,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dcea'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> 
