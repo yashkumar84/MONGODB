@@ -1,0 +1,890 @@
+Last login: Wed Dec  2 09:31:49 on console
+(base) brainmentors@Brains-Mac-mini ~ % mongosh "mongodb+srv://yash:VMklTDKfEB5kPN47@cluster0.lltppm2.mongodb.net/"
+Current Mongosh Log ID:	6b0fea7d4587e1fb4825ad05
+Connecting to:		mongodb+srv://<credentials>@cluster0.lltppm2.mongodb.net/?appName=mongosh+2.3.7
+Using MongoDB:		8.0.39-patch-a3d00565977
+Using Mongosh:		2.3.7
+mongosh 2.14.3 is available for download: https://www.mongodb.com/try/download/shell
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+Atlas atlas-gui5p4-shard-0 [primary] test> use schoolDB;
+switched to db schoolDB
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> show collections;
+students
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find();
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 16,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dcea'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find().pretty();
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 16,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dcea'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.updateOne({name : "Yash"} , {$set : {students : ["Hindi" , "English"]}});
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find();
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    students: [ 'Hindi', 'English' ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 16,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dcea'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.updateOne({name : "Yash"} ,{$rename : {students : "subjects"}});
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find();
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English' ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 16,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dcea'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.updateOne({name : "Yash"} , {$push :{subjects : "Maths"}});
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find();
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Maths' ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 16,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dcea'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.updateOne({name : "Yash"} ,{$rename : {students : "subjects"}});
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> 
+(To exit, press Ctrl+C again or Ctrl+D or type .exit)
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> 
+(base) brainmentors@Brains-Mac-mini ~ % mongosh "mongodb+srv://yash:VMklTDKfEB5kPN47@cluster0.lltppm2.mongodb.net/"
+Current Mongosh Log ID:	6b0fef434cc1df176a063052
+Connecting to:		mongodb+srv://<credentials>@cluster0.lltppm2.mongodb.net/?appName=mongosh+2.3.7
+Using MongoDB:		8.0.39-patch-a3d00565977
+Using Mongosh:		2.3.7
+mongosh 2.14.3 is available for download: https://www.mongodb.com/try/download/shell
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+Atlas atlas-gui5p4-shard-0 [primary] test> use schoolDB;
+switched to db schoolDB
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.updateOne({name : "Hariom"} , {$set : {subjects : ["English"]}});
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find();
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Maths' ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 16,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'English' ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dcea'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.updateOne({name : "Hariom"} , {$push : {$each : {subjects : ["Hindi" , "Maths"]}}});
+MongoServerError: The dollar ($) prefixed field '$each' in '$each' is not allowed in the context of an update's replacement document. Consider using an aggregation pipeline with $replaceWith.
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.updateOne({name : "Hariom"} , {$push : {subjects : {$each : ["Hindi" , "Maths"]}}});
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find();
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Maths' ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 16,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'English', 'Hindi', 'Maths' ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dcea'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.updateOne({name : "Yash"} , {$set : {wrong : "This is the Wrong Key We have to Delete it"}});
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({name : "Yash"});
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Maths' ],
+    wrong: 'This is the Wrong Key We have to Delete it'
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.updateOne({name :"Yash"} , {$unset : {wrong : ""}});
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({name : "Yash"});
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Maths' ]
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.updateOne({name :"Yash" , subjects : "Math"} , {$set : {"subjects.$" : "Computer"}});
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find();
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Maths' ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 16,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'English', 'Hindi', 'Maths' ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dcea'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.updateOne({name :"Yash" , subjects : "Maths"} , {$set : {"subjects.$" : "Computer"}});
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find();
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Computer' ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 16,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'English', 'Hindi', 'Maths' ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dcea'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({name : "Yash"} , {age : {$exists : true}});
+MongoServerError[Location31325]: Unknown expression $exists
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({name : "Yash"} , {$exists : {age : true}});
+MongoServerError[Location16410]: Consider using $getField or $setField for a field path with '.' or '$'. :: caused by :: FieldPath field names may not start with '$', given '$exists'.
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({name : "Yash"} , {age : {$exists : true}});
+MongoServerError[Location31325]: Unknown expression $exists
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({age : {$exists : true}});
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Computer' ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 16,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'English', 'Hindi', 'Maths' ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dcea'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({age : {$exists : false}});
+
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({name : "Yash" , age : {$exists : false}});
+
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({name : "Yash" , age : {$exists : true}}); 
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Computer' ]
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({name : {$regex : "^Y"}});
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Computer' ]
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({name : {$regex : "h$"}});
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Computer' ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dcea'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({name : {$regex : "^y.*h$"}});
+
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({name : {$regex : "^Y.*h$"}});
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Computer' ]
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({name : {$regex : "Ya"}});
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Computer' ]
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({name : {$regex : "a"}});
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Computer' ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 16,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'English', 'Hindi', 'Maths' ]
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({$or : [{city : "Muzaffarnagar"} , {city : "Patna"}]});
+[
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 16,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'English', 'Hindi', 'Maths' ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dcea'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({city : "Patna"});
+[
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dcea'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({city : {$in : ["Patna" , "Muzaffarnagar"]}});
+[
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 16,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'English', 'Hindi', 'Maths' ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dcea'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({$elemMatch : {subject : "Maths"} });
+MongoServerError[BadValue]: unknown top level operator: $elemMatch. If you have a field name that starts with a '$' symbol, consider using $getField or $setField.
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> node:events:491
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: ENOSPC: no space left on device, write
+Emitted 'error' event on MongoLogWriter instance at:
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  errno: -28,
+  code: 'ENOSPC',
+  syscall: 'write'
+}
+
+Node.js v23.5.0
+(base) brainmentors@Brains-Mac-mini ~ % mongosh "mongodb+srv://yash:VMklTDKfEB5kPN47@cluster0.lltppm2.mongodb.net/"
+'Warning: Could not access fileat /Users/brainmentors/.mongodb/mongosh/6b0fff37eacc3cb219a4376e_log: ENOSPC: no space left on device, open '/Users/brainmentors/.mongodb/mongosh/6b0fff37eacc3cb219a4376e_log'
+Current Mongosh Log ID:	6b0fff37eacc3cb219a4376e
+Connecting to:		mongodb+srv://<credentials>@cluster0.lltppm2.mongodb.net/?appName=mongosh+2.3.7
+Using MongoDB:		8.0.39-patch-a3d00565977
+Using Mongosh:		2.3.7
+mongosh 2.14.3 is available for download: https://www.mongodb.com/try/download/shell
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+Atlas atlas-gui5p4-shard-0 [primary] test> db.students.find({subjects : {$elemMatch : {$eq : "Maths"}}});
+
+Atlas atlas-gui5p4-shard-0 [primary] test> db.students.find({subjects : "Maths");
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:36)
+
+> 1 | db.students.find({subjects : "Maths");
+    |                                     ^
+  2 |
+
+Atlas atlas-gui5p4-shard-0 [primary] test> db.students.find({subjects : "Maths"});
+
+Atlas atlas-gui5p4-shard-0 [primary] test> db.students.find({subjects : "English"});
+
+Atlas atlas-gui5p4-shard-0 [primary] test> db.students.find();
+
+Atlas atlas-gui5p4-shard-0 [primary] test> use schoolDB;
+switched to db schoolDB
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({subjects : "English"});
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Computer' ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 16,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'English', 'Hindi', 'Maths' ]
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.updateOne({name : "Yash"} , {$set : {scores : [{"Maths" : 80} , {"English" : 72} , {"Computer" : 75}]}});
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find();
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Computer' ],
+    scores: [ { Maths: 80 }, { English: 72 }, { Computer: 75 } ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 16,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'English', 'Hindi', 'Maths' ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dcea'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.updateOne({name : "Yash"} , {$unset : {scores : ""}});
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find();
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Computer' ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 16,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'English', 'Hindi', 'Maths' ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dcea'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.updateOne({name : "Yash"} , {$set : {scores : [{subject : "Maths", marks : 80} , {subject :"English", marks : 72} , {subject : "Computer", marks : 75}]}});
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find();
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Computer' ],
+    scores: [
+      { subject: 'Maths', marks: 80 },
+      { subject: 'English', marks: 72 },
+      { subject: 'Computer', marks: 75 }
+    ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 16,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'English', 'Hindi', 'Maths' ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dcea'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({scores : {}})
+
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({scores : {$elemMatch : { subject : }}})
+Uncaught:
+SyntaxError: Unexpected token (1:53)
+
+> 1 | db.students.find({scores : {$elemMatch : { subject : }}})
+    |                                                      ^
+  2 |
+
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> 
+
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({scores : {$elemMatch : { subject : "Maths" , marks : {$gt : 70}}}});
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Computer' ],
+    scores: [
+      { subject: 'Maths', marks: 80 },
+      { subject: 'English', marks: 72 },
+      { subject: 'Computer', marks: 75 }
+    ]
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> 
