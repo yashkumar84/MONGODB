@@ -1,0 +1,631 @@
+Last login: Tue Dec  8 09:29:43 on console
+(base) brainmentors@Brains-Mac-mini ~ % mongosh "mongodb+srv://yash:VMklTDKfEB5kPN47@cluster0.lltppm2.mongodb.net/"
+Current Mongosh Log ID:	6b17cfa9914016252e539759
+Connecting to:		mongodb+srv://<credentials>@cluster0.lltppm2.mongodb.net/?appName=mongosh+2.3.7
+Using MongoDB:		8.0.40-patch-1d3ae863dea
+Using Mongosh:		2.3.7
+mongosh 2.14.3 is available for download: https://www.mongodb.com/try/download/shell
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+Atlas atlas-gui5p4-shard-0 [primary] test> db.students.find();
+
+Atlas atlas-gui5p4-shard-0 [primary] test> use schoolDB;
+switched to db schoolDB
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find();
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Computer' ],
+    scores: [
+      { subject: 'Maths', marks: 80 },
+      { subject: 'English', marks: 72 },
+      { subject: 'Computer', marks: 75 }
+    ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dcea'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 17,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'English', 'Hindi', 'Maths' ]
+  },
+  {
+    _id: ObjectId('6b1684bd6dac92d4dbd6550f'),
+    name: 'Pakhi',
+    className: '10th',
+    age: 16,
+    city: 'Ghaziabad',
+    gender: 'Female',
+    isDeleted: 'False',
+    schoolName: 'DPS Ghaziabad',
+    address: { city: 'Ghaziabad', pincode: '201003' }
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({className : "10th"});
+[
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 17,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'English', 'Hindi', 'Maths' ]
+  },
+  {
+    _id: ObjectId('6b1684bd6dac92d4dbd6550f'),
+    name: 'Pakhi',
+    className: '10th',
+    age: 16,
+    city: 'Ghaziabad',
+    gender: 'Female',
+    isDeleted: 'False',
+    schoolName: 'DPS Ghaziabad',
+    address: { city: 'Ghaziabad', pincode: '201003' }
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.aggregate([{$match : {className : "10th"}}]);
+[
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 17,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'English', 'Hindi', 'Maths' ]
+  },
+  {
+    _id: ObjectId('6b1684bd6dac92d4dbd6550f'),
+    name: 'Pakhi',
+    className: '10th',
+    age: 16,
+    city: 'Ghaziabad',
+    gender: 'Female',
+    isDeleted: 'False',
+    schoolName: 'DPS Ghaziabad',
+    address: { city: 'Ghaziabad', pincode: '201003' }
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.aggregate([{$match : {city : "Ghaziabad"}}]);
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Computer' ],
+    scores: [
+      { subject: 'Maths', marks: 80 },
+      { subject: 'English', marks: 72 },
+      { subject: 'Computer', marks: 75 }
+    ]
+  },
+  {
+    _id: ObjectId('6b1684bd6dac92d4dbd6550f'),
+    name: 'Pakhi',
+    className: '10th',
+    age: 16,
+    city: 'Ghaziabad',
+    gender: 'Female',
+    isDeleted: 'False',
+    schoolName: 'DPS Ghaziabad',
+    address: { city: 'Ghaziabad', pincode: '201003' }
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.aggregate([{$match : {age : {$gt : 16}}}]);
+[
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dcea'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 17,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'English', 'Hindi', 'Maths' ]
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.aggregate([{$match : {className : "10th" , gender : "M'ale"}}]);
+
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.aggregate([{$match : {className : "10th" , gender : "Male"}}]);
+[
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 17,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'English', 'Hindi', 'Maths' ]
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.aggregate([{$match : {className : "10th" , gender : "Male" ,isDeleted : "False"}}]);
+
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.aggregate([{$match : {className : "10th" , gender : "Male" ,isDeleted : "false"}}]);
+[
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 17,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'English', 'Hindi', 'Maths' ]
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.aggregate([{$group : {_id : "$className" , totalCount : {$sum : 1}}}]); 
+[
+  { _id: '11th', totalCount: 1 },
+  { _id: '10th', totalCount: 2 },
+  { _id: '5th', totalCount: 1 }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.aggregate([{$group : {_id : "$className" , avgAge : {$avg : "$age"}}}]);
+[
+  { _id: '11th', avgAge: 17 },
+  { _id: '5th', avgAge: 12 },
+  { _id: '10th', avgAge: 16.5 }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.aggregate([{$group : {_id : "$className" , avgAge : {$min : "$age"}}}]);
+[
+  { _id: '5th', avgAge: 12 },
+  { _id: '10th', avgAge: 16 },
+  { _id: '11th', avgAge: 17 }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.aggregate([{$group : {_id : "$className" , minAge : {$min : "$age"} , maxAge : {$max : "$age"}}}]);
+[
+  { _id: '5th', minAge: 12, maxAge: 12 },
+  { _id: '10th', minAge: 16, maxAge: 17 },
+  { _id: '11th', minAge: 17, maxAge: 17 }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.aggregate([{$group : {_id : "$className" , studentNames : {$push : "$name"}}}]);
+[
+  { _id: '11th', studentNames: [ 'Krish' ] },
+  { _id: '10th', studentNames: [ 'Hariom', 'Pakhi' ] },
+  { _id: '5th', studentNames: [ 'Yash' ] }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.aggregate([{$group : {_id : "$className" , cities : {$addToSet : "$city"}}}]);
+[
+  { _id: '11th', cities: [ 'Patna' ] },
+  { _id: '5th', cities: [ 'Ghaziabad' ] },
+  { _id: '10th', cities: [ 'Ghaziabad', 'Muzaffarnagar' ] }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.aggregate([{$project : {_id : 0 , city : 1 , name : 1 , age : 1}}]);
+[
+  { name: 'Yash', age: 12, city: 'Ghaziabad' },
+  { name: 'Krish', age: 17, city: 'Patna' },
+  { name: 'Hariom', age: 17, city: 'Muzaffarnagar' },
+  { name: 'Pakhi', age: 16, city: 'Ghaziabad' }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.aggregate([{$project : {_id : 0 , city : 1 , name : {$toUpper : "$name"} , age : 1}}]);
+[
+  { age: 12, city: 'Ghaziabad', name: 'YASH' },
+  { age: 17, city: 'Patna', name: 'KRISH' },
+  { age: 17, city: 'Muzaffarnagar', name: 'HARIOM' },
+  { age: 16, city: 'Ghaziabad', name: 'PAKHI' }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.aggregate([{$project : {_id : 0 , city : 1 , name : {$toUpper : "$name"} , ageNextYear : {$add : {"$age" : 1}}}}]);
+MongoServerError[InvalidPipelineOperator]: Invalid $project :: caused by :: Unrecognized expression '$age'
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.aggregate([{$project : {_id : 0 , city : 1 , name : {$toUpper : "$name"} ,age : 1 , ageNextYear : {$add : {"$age" : 1}}}}]);
+MongoServerError[InvalidPipelineOperator]: Invalid $project :: caused by :: Unrecognized expression '$age'
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.aggregate([{$project : {_id : 0 , city : 1 , name : {$toUpper : "$name"} ,age : 1 , ageNextYear : {$add : ["$age" , 1]}}}]);
+[
+  { age: 12, city: 'Ghaziabad', name: 'YASH', ageNextYear: 13 },
+  { age: 17, city: 'Patna', name: 'KRISH', ageNextYear: 18 },
+  { age: 17, city: 'Muzaffarnagar', name: 'HARIOM', ageNextYear: 18 },
+  { age: 16, city: 'Ghaziabad', name: 'PAKHI', ageNextYear: 17 }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.aggregate([{$sort : {age : 1}}]);
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Computer' ],
+    scores: [
+      { subject: 'Maths', marks: 80 },
+      { subject: 'English', marks: 72 },
+      { subject: 'Computer', marks: 75 }
+    ]
+  },
+  {
+    _id: ObjectId('6b1684bd6dac92d4dbd6550f'),
+    name: 'Pakhi',
+    className: '10th',
+    age: 16,
+    city: 'Ghaziabad',
+    gender: 'Female',
+    isDeleted: 'False',
+    schoolName: 'DPS Ghaziabad',
+    address: { city: 'Ghaziabad', pincode: '201003' }
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dcea'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 17,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'English', 'Hindi', 'Maths' ]
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.aggregate([{$sort : {age : -1}}]);
+[
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dcea'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 17,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'English', 'Hindi', 'Maths' ]
+  },
+  {
+    _id: ObjectId('6b1684bd6dac92d4dbd6550f'),
+    name: 'Pakhi',
+    className: '10th',
+    age: 16,
+    city: 'Ghaziabad',
+    gender: 'Female',
+    isDeleted: 'False',
+    schoolName: 'DPS Ghaziabad',
+    address: { city: 'Ghaziabad', pincode: '201003' }
+  },
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Computer' ],
+    scores: [
+      { subject: 'Maths', marks: 80 },
+      { subject: 'English', marks: 72 },
+      { subject: 'Computer', marks: 75 }
+    ]
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB>  17 },
+Uncaught:
+SyntaxError: Unexpected token (1:4)
+
+> 1 |  17 },
+    |     ^
+  2 |
+
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.aggregate([
+... 	{
+... 		$group : {
+...                 _id : "$className",
+...                 avgAge : {$avg : "$age"}
+... 		}
+... 	},
+...     {
+...         $sort : {
+...             avgAge : 1
+...         }
+...     }
+... ]);
+[
+  { _id: '5th', avgAge: 12 },
+  { _id: '10th', avgAge: 16.5 },
+  { _id: '11th', avgAge: 17 }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.aggregate([ { $group: { _id: "$className", avgAge: { $avg: "$age" } } }, { $sort: { avgAge: -1 } }] );
+[
+  { _id: '11th', avgAge: 17 },
+  { _id: '10th', avgAge: 16.5 },
+  { _id: '5th', avgAge: 12 }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.aggregate([ { $group: { _id: "$className", avgAge: { $avg: "$age" } } }, { $sort: { avgAge: -1 } } ,{$limit : 2}] );
+[ { _id: '11th', avgAge: 17 }, { _id: '10th', avgAge: 16.5 } ]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.aggregate([ { $group: { _id: "$className", avgAge: { $avg: "$age" } } }, { $sort: { avgAge: -1 } } ,{$skip  : 1} ,{$limit : 2}] );
+[ { _id: '10th', avgAge: 16.5 }, { _id: '5th', avgAge: 12 } ]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find();
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Computer' ],
+    scores: [
+      { subject: 'Maths', marks: 80 },
+      { subject: 'English', marks: 72 },
+      { subject: 'Computer', marks: 75 }
+    ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dcea'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 17,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'English', 'Hindi', 'Maths' ]
+  },
+  {
+    _id: ObjectId('6b1684bd6dac92d4dbd6550f'),
+    name: 'Pakhi',
+    className: '10th',
+    age: 16,
+    city: 'Ghaziabad',
+    gender: 'Female',
+    isDeleted: 'False',
+    schoolName: 'DPS Ghaziabad',
+    address: { city: 'Ghaziabad', pincode: '201003' }
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.aggregate([{$match : {name : "Hariom"}} , {$unwind : "$subjects"}]);
+[
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 17,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: 'English'
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 17,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: 'Hindi'
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 17,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: 'Maths'
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.createCollection("schools");
+{ ok: 1 }
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> show collections;
+schools
+students
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.schools.insertMany([{schoolName : "DPS Ghaziabad" , principal : "Mr. Sharma" , city : "Ghaziabad" , choolType : }]);
+Uncaught:
+SyntaxError: Unexpected token (1:115)
+
+> 1 | db.schools.insertMany([{schoolName : "DPS Ghaziabad" , principal : "Mr. Sharma" , city : "Ghaziabad" , choolType : }]);
+    |                                                                                                                    ^
+  2 |
+
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> 
+
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.schools.insertMany([{schoolName : "DPS Ghaziabad" , principal : "Mr. Sharma" , city : "Ghaziabad" , schoolType : "Private"} , {schoolName : "DPS Muzaffarnagar" , principal : "Mr. Verma" , city : "Muzaffarnagar" , schoolType : "Private"} , {schoolName : "DAV Ghaziabad" , principal : "Mr. Kumar" , city : "Ghaziabad" , schoolType : "Private"}]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b17e7d5914016252e53975a'),
+    '1': ObjectId('6b17e7d5914016252e53975b'),
+    '2': ObjectId('6b17e7d5914016252e53975c')
+  }
+}
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.schools.find(;
+Uncaught:
+SyntaxError: Unexpected token (1:16)
+
+> 1 | db.schools.find(;
+    |                 ^
+  2 |
+
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.schools.find();
+[
+  {
+    _id: ObjectId('6b17e7d5914016252e53975a'),
+    schoolName: 'DPS Ghaziabad',
+    principal: 'Mr. Sharma',
+    city: 'Ghaziabad',
+    schoolType: 'Private'
+  },
+  {
+    _id: ObjectId('6b17e7d5914016252e53975b'),
+    schoolName: 'DPS Muzaffarnagar',
+    principal: 'Mr. Verma',
+    city: 'Muzaffarnagar',
+    schoolType: 'Private'
+  },
+  {
+    _id: ObjectId('6b17e7d5914016252e53975c'),
+    schoolName: 'DAV Ghaziabad',
+    principal: 'Mr. Kumar',
+    city: 'Ghaziabad',
+    schoolType: 'Private'
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.aggregate([{$lookup : {from : "schools" , localField : "schoolName" , foreignField : "schoolName" , as : "SchoolDetails"}}]);
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Computer' ],
+    scores: [
+      { subject: 'Maths', marks: 80 },
+      { subject: 'English', marks: 72 },
+      { subject: 'Computer', marks: 75 }
+    ],
+    SchoolDetails: [
+      {
+        _id: ObjectId('6b17e7d5914016252e53975a'),
+        schoolName: 'DPS Ghaziabad',
+        principal: 'Mr. Sharma',
+        city: 'Ghaziabad',
+        schoolType: 'Private'
+      }
+    ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dcea'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    SchoolDetails: [
+      {
+        _id: ObjectId('6b17e7d5914016252e53975a'),
+        schoolName: 'DPS Ghaziabad',
+        principal: 'Mr. Sharma',
+        city: 'Ghaziabad',
+        schoolType: 'Private'
+      }
+    ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 17,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'English', 'Hindi', 'Maths' ],
+    SchoolDetails: [
+      {
+        _id: ObjectId('6b17e7d5914016252e53975a'),
+        schoolName: 'DPS Ghaziabad',
+        principal: 'Mr. Sharma',
+        city: 'Ghaziabad',
+        schoolType: 'Private'
+      }
+    ]
+  },
+  {
+    _id: ObjectId('6b1684bd6dac92d4dbd6550f'),
+    name: 'Pakhi',
+    className: '10th',
+    age: 16,
+    city: 'Ghaziabad',
+    gender: 'Female',
+    isDeleted: 'False',
+    schoolName: 'DPS Ghaziabad',
+    address: { city: 'Ghaziabad', pincode: '201003' },
+    SchoolDetails: [
+      {
+        _id: ObjectId('6b17e7d5914016252e53975a'),
+        schoolName: 'DPS Ghaziabad',
+        principal: 'Mr. Sharma',
+        city: 'Ghaziabad',
+        schoolType: 'Private'
+      }
+    ]
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB>  
