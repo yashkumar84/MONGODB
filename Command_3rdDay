@@ -1,0 +1,110 @@
+Microsoft Windows [Version 10.0.26200.9974]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\supre>mongosh mongodb+srv://supreetkaur:supa3103@cluster0.cptjbtq.mongodb.net/
+Current Mongosh Log ID: 6b167ecc887cb249fadbe6a8
+Connecting to:          mongodb+srv://<credentials>@cluster0.cptjbtq.mongodb.net/?appName=mongosh+2.14.3
+Using MongoDB:          8.0.39-patch-a3d00565977
+Using Mongosh:          2.14.3
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+Atlas atlas-g32unt-shard-0 [primary] test> db.students.bulkwrite([{}]);
+TypeError: db.students.bulkwrite is not a function
+Atlas atlas-g32unt-shard-0 [primary] test> db.students.bulkWrite([{}]);
+MongoInvalidArgumentError: bulkWrite only supports insertOne, updateOne, updateMany, deleteOne, deleteMany
+Atlas atlas-g32unt-shard-0 [primary] test> db.students.find();
+
+Atlas atlas-g32unt-shard-0 [primary] test> db.students.find();
+
+Atlas atlas-g32unt-shard-0 [primary] test> db.students.bulkWrite([{insertOne:{document:{name:"Jaitegh",className:"10th", age:16, city:"Hayes", gender:"Male", isDeleted:"False", schoolName:"London"}}},{updateOne:{filter:{name:"Supreet",update:{$set:{age:20}}}}}]);
+MongoInvalidArgumentError: Document must be a valid JavaScript object
+Atlas atlas-g32unt-shard-0 [primary] test> db.students.find();
+
+Atlas atlas-g32unt-shard-0 [primary] test> db
+test
+Atlas atlas-g32unt-shard-0 [primary] test> db.students
+test.students
+Atlas atlas-g32unt-shard-0 [primary] test> db.students.find();
+
+Atlas atlas-g32unt-shard-0 [primary] test> db
+test
+Atlas atlas-g32unt-shard-0 [primary] test> show dbs
+mongodbClass01   72.00 KiB
+sample_mflix    209.95 MiB
+schoolDB         72.00 KiB
+admin                  0 B
+local                  0 B
+Atlas atlas-g32unt-shard-0 [primary] test> use schoolDB;
+switched to db schoolDB
+Atlas atlas-g32unt-shard-0 [primary] schoolDB> db.students.find();
+[
+  {
+    _id: ObjectId('6b0ea158c4ea8a83fc987885'),
+    name: 'Kusha',
+    class: 'Finance',
+    age: 25,
+    city: 'Delhi',
+    gender: 'Female',
+    schoolName: 'London',
+    isDeleted: 'true',
+    optSub: [ 'Hindi', 'English', 'Maths' ]
+  },
+  {
+    _id: ObjectId('6b0ea158c4ea8a83fc987886'),
+    name: 'Sabby',
+    class: 'Account',
+    age: 29,
+    city: 'Noida',
+    gender: 'Male',
+    schoolName: 'London',
+    isDeleted: 'false',
+    optSub: [ 'Hindi', 'English', 'Computer', 'Science' ]
+  },
+  {
+    _id: ObjectId('6b0ff8c4937203bc63ade22b'),
+    name: 'Supreet',
+    class: 'MongoDB',
+    age: 28,
+    city: 'Hayes',
+    gender: 'Female',
+    schoolName: 'London',
+    isDeleted: 'False',
+    optSub: [ 'Hindi', 'English' ],
+    scores: [ { subject: 'Hindi', marks: 80 }, { subject: 'English', marks: 90 } ]
+  }
+]
+Atlas atlas-g32unt-shard-0 [primary] schoolDB> db.students.bulkWrite([{insertOne:{document:{name:"Jaitegh",className:"10th", age:16, city:"Hayes", gender:"Male", isDeleted:"False", schoolName:"London"}}},{updateOne:{filter:{name:"Supreet",update:{$set:{age:20}}}}}]);
+MongoInvalidArgumentError: Document must be a valid JavaScript object
+Atlas atlas-g32unt-shard-0 [primary] schoolDB> db.students.bulkWrite([{insertOne:{document:{name:"Jaitegh",className:"10th", age:16, city:"Hayes", gender:"Male", isDeleted:"False", schoolName:"London"}}},{updateOne:{filter:{name:"Supreet"},update:{$set:{age:20}}}}]);
+{
+  acknowledged: true,
+  insertedCount: 1,
+  insertedIds: { '0': ObjectId('6b1685eb887cb249fadbe6ab') },
+  matchedCount: 1,
+  modifiedCount: 1,
+  deletedCount: 0,
+  upsertedCount: 0,
+  upsertedIds: {}
+}
+Atlas atlas-g32unt-shard-0 [primary] schoolDB> db.students.find();
+[
+  {
+    _id: ObjectId('6b0ea158c4ea8a83fc987885'),
+    name: 'Kusha',
+    class: 'Finance',
+    age: 25,
+    city: 'Delhi',
+    gender: 'Female',
+    schoolName: 'London',
+    isDeleted: 'true',
+    optSub: [ 'Hindi', 'English', 'Maths' ]
+  },
+  {
+    _id: ObjectId('6b0ea158c4ea8a83fc987886'),
+    name: 'Sabby',
+    class: 'Account',
+    age: 29,
+    city: 'Noida',
+    gender: 'Male',
+    schoolName: 'London',
