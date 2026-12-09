@@ -1,0 +1,260 @@
+Last login: Wed Dec  9 09:30:00 on console
+(base) brainmentors@Brains-Mac-mini ~ % mongosh "mongodb+srv://yash:VMklTDKfEB5kPN47@cluster0.lltppm2.mongodb.net/"
+Current Mongosh Log ID:	6b1923bc1df8ffaef62b458c
+Connecting to:		mongodb+srv://<credentials>@cluster0.lltppm2.mongodb.net/?appName=mongosh+2.3.7
+Using MongoDB:		8.0.40-patch-1d3ae863dea
+Using Mongosh:		2.3.7
+mongosh 2.14.3 is available for download: https://www.mongodb.com/try/download/shell
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+Atlas atlas-gui5p4-shard-0 [primary] test> use schoolDB;
+switched to db schoolDB
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.orders.createIndex({ city: 1 })
+city_1
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.createIndex({ city: 1 })
+city_1
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB>  db.students.getIndexes();
+[
+  { v: 2, key: { _id: 1 }, name: '_id_' },
+  { v: 2, key: { city: 1 }, name: 'city_1' }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.totalIndexSize();
+57344
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find();
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Computer' ],
+    scores: [
+      { subject: 'Maths', marks: 80 },
+      { subject: 'English', marks: 72 },
+      { subject: 'Computer', marks: 75 }
+    ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 17,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'English', 'Hindi', 'Maths' ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dcea'),
+    name: 'Krish',
+    className: '11th',
+    age: 17,
+    city: 'Patna',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad'
+  },
+  {
+    _id: ObjectId('6b1684bd6dac92d4dbd6550f'),
+    name: 'Pakhi',
+    className: '10th',
+    age: 16,
+    city: 'Ghaziabad',
+    gender: 'Female',
+    isDeleted: 'False',
+    schoolName: 'DPS Ghaziabad',
+    address: { city: 'Ghaziabad', pincode: '201003' }
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.createIndex({subjects : 1})
+subjects_1
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.orders.find({ subjects: "Hindi" });
+
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({ subjects: "Hindi" });
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Computer' ],
+    scores: [
+      { subject: 'Maths', marks: 80 },
+      { subject: 'English', marks: 72 },
+      { subject: 'Computer', marks: 75 }
+    ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 17,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'English', 'Hindi', 'Maths' ]
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.orders.find({ items: { $all:
+...                   ["pen","book"] } })
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> 
+(To exit, press Ctrl+C again or Ctrl+D or type .exit)
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> 
+(base) brainmentors@Brains-Mac-mini ~ % 
+(base) brainmentors@Brains-Mac-mini ~ % db.students.find({subjects : {$all : ["Hindi" , "English"]}});
+(base) brainmentors@Brains-Mac-mini ~ % 
+(base) brainmentors@Brains-Mac-mini ~ % 
+(base) brainmentors@Brains-Mac-mini ~ % mongosh "mongodb+srv://yash:VMklTDKfEB5kPN47@cluster0.lltppm2.mongodb.net/"           
+Current Mongosh Log ID:	6b1931911c14f6422db7a4f7
+Connecting to:		mongodb+srv://<credentials>@cluster0.lltppm2.mongodb.net/?appName=mongosh+2.3.7
+Using MongoDB:		8.0.40-patch-1d3ae863dea
+Using Mongosh:		2.3.7
+mongosh 2.14.3 is available for download: https://www.mongodb.com/try/download/shell
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+Atlas atlas-gui5p4-shard-0 [primary] test> use schoolDB;
+switched to db schoolDB
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({subjects : {$all : ["Hindi" , "English"]}});
+[
+  {
+    _id: ObjectId('6b0eaa7d6793f6063039dce8'),
+    name: 'Yash',
+    className: '5th',
+    age: 12,
+    city: 'Ghaziabad',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'Hindi', 'English', 'Computer' ],
+    scores: [
+      { subject: 'Maths', marks: 80 },
+      { subject: 'English', marks: 72 },
+      { subject: 'Computer', marks: 75 }
+    ]
+  },
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 17,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'English', 'Hindi', 'Maths' ]
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({ subjects:"Hindi" }).explain().queryPlanner.winningPlan
+{
+  isCached: false,
+  stage: 'FETCH',
+  inputStage: {
+    stage: 'IXSCAN',
+    keyPattern: { subjects: 1 },
+    indexName: 'subjects_1',
+    isMultiKey: true,
+    multiKeyPaths: { subjects: [ 'subjects' ] },
+    isUnique: false,
+    isSparse: false,
+    isPartial: false,
+    indexVersion: 2,
+    direction: 'forward',
+    indexBounds: { subjects: [ '["Hindi", "Hindi"]' ] }
+  }
+}
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({ subjects:"Hindi" }).explain();
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'schoolDB.students',
+    parsedQuery: { subjects: { '$eq': 'Hindi' } },
+    indexFilterSet: false,
+    queryHash: '03C2D9EA',
+    planCacheShapeHash: '03C2D9EA',
+    planCacheKey: '19D2B93A',
+    optimizationTimeMillis: 0,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'FETCH',
+      inputStage: {
+        stage: 'IXSCAN',
+        keyPattern: { subjects: 1 },
+        indexName: 'subjects_1',
+        isMultiKey: true,
+        multiKeyPaths: { subjects: [ 'subjects' ] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: { subjects: [ '["Hindi", "Hindi"]' ] }
+      }
+    },
+    rejectedPlans: []
+  },
+  queryShapeHash: '553F9FC02CD4D0787F7B7297C721CA7C5C4E357859373EE79262C02BA55E2E15',
+  command: {
+    find: 'students',
+    filter: { subjects: 'Hindi' },
+    '$db': 'schoolDB'
+  },
+  serverInfo: {
+    host: 'ac-a0jrjpl-shard-00-02.lltppm2.mongodb.net',
+    port: 27017,
+    version: '8.0.40-patch-1d3ae863dea',
+    gitVersion: '1d3ae863dea46d2cad292b19394d18adfdd4c7cd'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 16793600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 33554432,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1796813300, i: 1 }),
+    signature: {
+      hash: Binary.createFromBase64('3Cz0RptWjRBR0siQ92eP5rSr16w=', 0),
+      keyId: Long('7660606610921750532')
+    }
+  },
+  operationTime: Timestamp({ t: 1796813300, i: 1 })
+}
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.createIndex({name : "text"});
+name_text
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> db.students.find({ $text: { $search: "Hariom" } });
+[
+  {
+    _id: ObjectId('6b0eaa8e6793f6063039dce9'),
+    name: 'Hariom',
+    className: '10th',
+    age: 17,
+    city: 'Muzaffarnagar',
+    gender: 'Male',
+    isDeleted: 'false',
+    schoolName: 'DPS Ghaziabad',
+    subjects: [ 'English', 'Hindi', 'Maths' ]
+  }
+]
+Atlas atlas-gui5p4-shard-0 [primary] schoolDB> 
